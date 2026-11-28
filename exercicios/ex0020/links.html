@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRABALHANDO COM LINKS</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        a{
+            color: green;
+         
+            font-weight:100 ;
+        }
+        a:visited{
+            color: #d32929fd;
+        }
+        a:hover{
+            color: black;
+            text-decoration: underline;
+
+        }
+        .especial{
+            background-color:aquamarine;
+        }
+        a:active{
+            color: #3700ff;
+        }
+        a::after{
+            content: '  ← ';
+           
+        }
+        .especial::before{
+            content: ' →	';
+        }
+
+
+    </style>
+</head>
+<body>
+    <h1> personalizando meus Links </h1>
+    <ul>
+        <li><a href="" target="_blank" class="especial">LInkedin</a> </li>
+        <li> <a href="" class="especial" class="especial">Git Hub</a> </li>
+        <li>  <a href="" class="especial">Site do Vinicius</a></li>
+    </ul>
+    
+</body>
+</html>

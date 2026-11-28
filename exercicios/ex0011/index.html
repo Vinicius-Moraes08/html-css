@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imagens Dinamicas</title>
+</head>
+<body>
+    <h1>Tratando imagens dinamicas no HTML5</h1>
+    <p> Demosntrar imagens em aparelhos diferentes </p>
+
+    <picture>
+        <source media="(max-width: 750px)" srcset="fotos/imagem-p.png" type="image/png">
+        <source media="(max-width: 1050px )" srcset="fotos\imagem-m.png" type="image/png">
+        <img src="fotos/imagem-g.png" alt="imagem flexivel">
+    </picture>
+    <h2>colocando Audios no HTML5</h2>
+    <audio preload="metadata"  controls>
+        <source src="midia/Dance With You - Everet Almond.mp3" type="audio/mpeg">
+        <source src="midia/Dance With You - Everet Almond.ogg" type="audio/mogg">
+        <source src="midia/Dance With You - Everet Almond.wav" type="audio/wav">
+        <p>Infelizmente o seu navegador não consegue caregar o meu audiozao</p>
+    </audio>
+
+</body>
+</html>

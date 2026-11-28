@@ -1,0 +1,407 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[336254],{84925:(e,n,o)=>{o.d(n,{DK:()=>a,Lb:()=>i});var t=o(588220).Buffer;let r="u">typeof TextEncoder?new TextEncoder:null;function a(e){return/^[A-Za-z]+\/.+\.luau?$/.test(String(e??""))}function i(e,{exclude:n=[]}={}){let o=(Array.isArray(e)?e:[]).filter(e=>e&&!n.includes(e.path)),l=o.find(e=>e.main)??null,s=o.filter(e=>e!==l&&a(e.path));if(0===s.length)return l?.payload??"";let c=[];for(let e of(l&&c.push({path:"@main",source:l.payload}),s))c.push({path:e.path,source:e.payload});return c.map(({path:e,source:n})=>{let o=String(n??"");return`--@@ ${r?r.encode(o).length:t.byteLength(o,"utf8")} ${e}
+${o}`}).join("")}},256282:(e,n,o)=>{o.d(n,{Bd:()=>s,I2:()=>c,LP:()=>i,Up:()=>l,sd:()=>p,tK:()=>d});var t=o(578527);let r={"coin-rush":"Coin rush",platformer:"Platformer","brick-breaker":"Brick breaker"},a={"coin-rush":"Ball.cs",platformer:"Player.cs","brick-breaker":"Paddle.cs"},i="scene.txt",l=t.Vo.map(e=>({id:e.id,labelKey:`unity_example_${e.id.replace(/-/g,"_")}`,label:r[e.id]??e.id,main:a[e.id]??e.files[0].name,scene:e.scene,files:Object.fromEntries(e.files.map(e=>[e.name,e.source]))}));function s(e){return l.find(n=>n.id===e)??l[0]}let c=l[0].files[l[0].main];function p(e){return Object.entries(e).filter(([e])=>e.endsWith(".cs")).map(([e,n])=>({path:e,payload:n}))}function d(e,n){let o=Object.keys(n).filter(e=>e.endsWith(".cs")),t=Object.keys(e.files);return o.length===t.length&&t.every(o=>n[o]===e.files[o])}},578527:(e,n,o)=>{o.d(n,{Um:()=>a,Vo:()=>r,L3:()=>m,OL:()=>c,gH:()=>d,hI:()=>p,Fl:()=>s});let t=JSON.parse('{"Hi":{"version":"452c4031cfbd8c460b468526bad7b4ad5cc688cf6745568686901578a3b09854","engineWasm":"73cc27ec2ba049884162cf9165aaa9629671471b96f56403cb4e781a066b0ead"},"EV":{"Ae":"/unity/demos/demos.json","sc":"e8ec0635897a7f2a0f3cec1d7dc2ae3f3303225a89fda5132262381e992982b1"},"nO":[{"id":"coin-rush","scene":"object \\"Main Camera\\" pos=0,15,-13 rot=52,0,0 tag=MainCamera\\n  camera background=0.55,0.75,0.95\\nobject Ground primitive=Plane scale=2,1,2 color=0.35,0.6,0.35\\nobject WallN primitive=Cube pos=0,0.5,10.25 scale=21,1,0.5 color=0.6,0.6,0.65\\nobject WallS primitive=Cube pos=0,0.5,-10.25 scale=21,1,0.5 color=0.6,0.6,0.65\\nobject WallE primitive=Cube pos=10.25,0.5,0 scale=0.5,1,20 color=0.6,0.6,0.65\\nobject WallW primitive=Cube pos=-10.25,0.5,0 scale=0.5,1,20 color=0.6,0.6,0.65\\nobject Ball primitive=Sphere pos=0,0.5,0 color=0.2,0.45,1\\n  rigidbody damping=0.5\\n  script Ball scoreText=@ScoreText\\nobject Coin1 primitive=Cylinder pos=5,0.5,0 rot=90,0,0 scale=0.8,0.05,0.8 color=1,0.8,0.1\\n  collider sphere trigger radius=0.5\\n  script Coin\\nobject Coin2 primitive=Cylinder pos=-5,0.5,3 rot=90,0,0 scale=0.8,0.05,0.8 color=1,0.8,0.1\\n  collider sphere trigger radius=0.5\\n  script Coin\\nobject Coin3 primitive=Cylinder pos=2,0.5,-6 rot=90,0,0 scale=0.8,0.05,0.8 color=1,0.8,0.1\\n  collider sphere trigger radius=0.5\\n  script Coin\\nobject HUD\\n  canvas\\nobject ScoreText parent=HUD\\n  rect anchor=top-right pos=-30,-24 size=600,90\\n  text \\"Coins: 0\\" size=64 color=1,1,1 align=TopRight\\n","files":[{"name":"Ball.cs","source":"using UnityEngine;\\nusing TMPro;\\n\\npublic class Ball : MonoBehaviour\\n{\\n    public float force = 12f;\\n    public float jumpForce = 5f;\\n    public TMP_Text scoreText;\\n\\n    private Rigidbody rb;\\n    private int coins;\\n\\n    void Start()\\n    {\\n        rb = GetComponent<Rigidbody>();\\n        ShowScore();\\n    }\\n\\n    void Update()\\n    {\\n        bool onGround = transform.position.y < 0.55f;\\n        if (Input.GetKeyDown(KeyCode.Space) && onGround)\\n        {\\n            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);\\n        }\\n    }\\n\\n    void FixedUpdate()\\n    {\\n        float x = Input.GetAxis(\\"Horizontal\\");\\n        float z = Input.GetAxis(\\"Vertical\\");\\n        rb.AddForce(new Vector3(x, 0f, z) * force);\\n    }\\n\\n    public void AddCoin()\\n    {\\n        coins++;\\n        ShowScore();\\n    }\\n\\n    void ShowScore()\\n    {\\n        scoreText.text = \\"Coins: \\" + coins;\\n    }\\n}\\n"},{"name":"Coin.cs","source":"using UnityEngine;\\n\\npublic class Coin : MonoBehaviour\\n{\\n    public float spinSpeed = 180f;\\n\\n    void Update()\\n    {\\n        transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f, Space.World);\\n    }\\n\\n    void OnTriggerEnter(Collider other)\\n    {\\n        if (other.TryGetComponent(out Ball ball))\\n        {\\n            ball.AddCoin();\\n            float x = Random.Range(-8f, 8f);\\n            float z = Random.Range(-8f, 8f);\\n            transform.position = new Vector3(x, 0.5f, z);\\n        }\\n    }\\n}\\n"}],"tunables":[{"script":"Ball","field":"force","min":4,"max":30,"step":1,"type":"float","default":12},{"script":"Ball","field":"jumpForce","min":0,"max":12,"step":0.5,"type":"float","default":5},{"script":"Coin","field":"spinSpeed","min":0,"max":720,"step":30,"type":"float","default":180}]},{"id":"platformer","scene":"object Start primitive=Cube pos=0,-0.5,0 scale=5,1,5 color=0.45,0.7,0.4\\nobject Step1 primitive=Cube pos=6,-0.5,0 scale=3,1,3 color=0.8,0.7,0.5\\nobject Step2 primitive=Cube pos=11,0.5,0 scale=3,1,3 color=0.8,0.7,0.5\\nobject Step3 primitive=Cube pos=16,1.5,1.5 scale=3,1,3 color=0.8,0.7,0.5\\nobject Step4 primitive=Cube pos=21,0.5,-1 scale=3,1,3 color=0.8,0.7,0.5\\nobject Goal primitive=Cube pos=27,1.5,0 scale=5,1,5 color=0.45,0.7,0.4\\nobject Flag primitive=Cube pos=28.5,3,0 scale=0.2,2,0.2 color=1,1,1\\nobject Banner primitive=Cube pos=28.9,3.6,0 scale=0.8,0.5,0.1 color=0.95,0.3,0.3\\nobject Gem1 primitive=Cube pos=6,1,0 rot=45,0,45 scale=0.4,0.4,0.4 color=0.3,0.9,1\\n  collider box trigger size=2,2,2\\n  script Gem\\nobject Gem2 primitive=Cube pos=11,2,0 rot=45,0,45 scale=0.4,0.4,0.4 color=0.3,0.9,1\\n  collider box trigger size=2,2,2\\n  script Gem\\nobject Gem3 primitive=Cube pos=16,3,1.5 rot=45,0,45 scale=0.4,0.4,0.4 color=0.3,0.9,1\\n  collider box trigger size=2,2,2\\n  script Gem\\nobject Gem4 primitive=Cube pos=21,2,-1 rot=45,0,45 scale=0.4,0.4,0.4 color=0.3,0.9,1\\n  collider box trigger size=2,2,2\\n  script Gem\\nobject Gem5 primitive=Cube pos=27,3,0 rot=45,0,45 scale=0.4,0.4,0.4 color=0.3,0.9,1\\n  collider box trigger size=2,2,2\\n  script Gem\\nobject Player primitive=Capsule pos=0,1.1,0 color=0.95,0.55,0.2\\n  controller\\n  script Player gemText=@GemText\\nobject \\"Main Camera\\" pos=0,5,-10 rot=20,0,0 tag=MainCamera parent=Player\\n  camera background=0.55,0.75,0.95\\nobject HUD\\n  canvas\\nobject GemText parent=HUD\\n  rect anchor=top-right pos=-30,-24 size=600,90\\n  text \\"Gems: 0\\" size=64 color=1,1,1 align=TopRight\\n","files":[{"name":"Player.cs","source":"using UnityEngine;\\nusing TMPro;\\n\\npublic class Player : MonoBehaviour\\n{\\n    public float speed = 6f;\\n    public float jumpHeight = 2f;\\n    public float gravity = -20f;\\n    public TMP_Text gemText;\\n\\n    private CharacterController controller;\\n    private Vector3 start;\\n    private float fallSpeed;\\n    private int gems;\\n\\n    void Start()\\n    {\\n        controller = GetComponent<CharacterController>();\\n        start = transform.position;\\n        gemText.text = \\"Gems: 0\\";\\n    }\\n\\n    void Update()\\n    {\\n        if (controller.isGrounded && fallSpeed < 0f) fallSpeed = -2f;\\n        if (Input.GetButtonDown(\\"Jump\\") && controller.isGrounded)\\n        {\\n            fallSpeed = Mathf.Sqrt(jumpHeight * -2f * gravity);\\n        }\\n        fallSpeed += gravity * Time.deltaTime;\\n\\n        Vector3 move = new Vector3(Input.GetAxis(\\"Horizontal\\"), 0f, Input.GetAxis(\\"Vertical\\")) * speed;\\n        move.y = fallSpeed;\\n        controller.Move(move * Time.deltaTime);\\n\\n        if (transform.position.y < -6f)\\n        {\\n            controller.enabled = false;\\n            transform.position = start;\\n            controller.enabled = true;\\n            fallSpeed = 0f;\\n        }\\n    }\\n\\n    public void AddGem()\\n    {\\n        gems++;\\n        gemText.text = \\"Gems: \\" + gems;\\n    }\\n}\\n"},{"name":"Gem.cs","source":"using UnityEngine;\\n\\npublic class Gem : MonoBehaviour\\n{\\n    void Update()\\n    {\\n        transform.Rotate(0f, 90f * Time.deltaTime, 0f, Space.World);\\n    }\\n\\n    void OnTriggerEnter(Collider other)\\n    {\\n        if (other.TryGetComponent(out Player player))\\n        {\\n            player.AddGem();\\n            Destroy(gameObject);\\n        }\\n    }\\n}\\n"}],"tunables":[{"script":"Player","field":"speed","min":2,"max":14,"step":0.5,"type":"float","default":6},{"script":"Player","field":"jumpHeight","min":0.5,"max":5,"step":0.25,"type":"float","default":2},{"script":"Player","field":"gravity","min":-40,"max":-4,"step":1,"type":"float","default":-20}]},{"id":"brick-breaker","scene":"tags Paddle, Ball\\nmaterial Bouncy bounciness=1 friction=0 bounceCombine=Maximum frictionCombine=Minimum\\nobject \\"Main Camera\\" pos=0,-0.5,-24 tag=MainCamera\\n  camera fov=50 background=0.04,0.05,0.1\\nobject \\"Directional Light\\" rot=25,-15,0\\n  light type=directional\\nobject Backdrop primitive=Cube pos=0,-0.75,1.5 scale=16,18.5,1 color=0.09,0.11,0.2\\nobject LeftWall primitive=Cube pos=-8.5,-0.75,0 scale=1,18.5,1 color=0.42,0.47,0.62\\nobject RightWall primitive=Cube pos=8.5,-0.75,0 scale=1,18.5,1 color=0.42,0.47,0.62\\nobject TopWall primitive=Cube pos=0,8,0 scale=18,1,1 color=0.42,0.47,0.62\\nobject Paddle primitive=Cube pos=0,-6,0 scale=2.5,0.4,1 color=0.92,0.94,1 tag=Paddle\\n  rigidbody kinematic\\n  script Paddle\\nobject Ball primitive=Sphere pos=0,-5.5,0 scale=0.5,0.5,0.5 color=1,0.85,0.3 tag=Ball\\n  rigidbody gravity=false constraints=FreezePositionZ,FreezeRotation\\n  collider sphere material=Bouncy\\n  script Ball paddle=@Paddle\\nobject Wall\\n  script BrickWall brickPrefab=@Brick\\nprefab Brick primitive=Cube scale=1.6,0.6,1 color=0.3,0.75,1\\n  script Brick\\n","files":[{"name":"Ball.cs","source":"using UnityEngine;\\n\\npublic class Ball : MonoBehaviour\\n{\\n    public float speed = 9f;\\n    public Transform paddle;\\n\\n    private Rigidbody rb;\\n    private bool launched;\\n\\n    void Start()\\n    {\\n        rb = GetComponent<Rigidbody>();\\n    }\\n\\n    void Update()\\n    {\\n        if (launched && transform.position.y < -8f) launched = false;\\n        if (launched) return;\\n\\n        rb.linearVelocity = Vector3.zero;\\n        transform.position = paddle.position + Vector3.up * 0.5f;\\n        if (Input.GetKeyDown(KeyCode.Space))\\n        {\\n            launched = true;\\n            rb.linearVelocity = new Vector3(0.4f, 1f, 0f).normalized * speed;\\n        }\\n    }\\n\\n    void FixedUpdate()\\n    {\\n        if (launched) rb.linearVelocity = rb.linearVelocity.normalized * speed;\\n    }\\n\\n    void OnCollisionEnter(Collision collision)\\n    {\\n        if (!collision.gameObject.CompareTag(\\"Paddle\\")) return;\\n        float offset = transform.position.x - paddle.position.x;\\n        float x = Mathf.Clamp(offset / (paddle.localScale.x / 2f), -1f, 1f);\\n        rb.linearVelocity = new Vector3(x, 1f, 0f).normalized * speed;\\n    }\\n}\\n"},{"name":"Paddle.cs","source":"using UnityEngine;\\n\\npublic class Paddle : MonoBehaviour\\n{\\n    public float speed = 14f;\\n    public float wallX = 8f;\\n\\n    private Rigidbody rb;\\n\\n    void Start()\\n    {\\n        rb = GetComponent<Rigidbody>();\\n    }\\n\\n    void FixedUpdate()\\n    {\\n        float input = Input.GetAxisRaw(\\"Horizontal\\");\\n        Vector3 target = rb.position + Vector3.right * input * speed * Time.fixedDeltaTime;\\n        float halfWidth = transform.localScale.x / 2f;\\n        target.x = Mathf.Clamp(target.x, -wallX + halfWidth, wallX - halfWidth);\\n        rb.MovePosition(target);\\n    }\\n}\\n"},{"name":"BrickWall.cs","source":"using UnityEngine;\\n\\npublic class BrickWall : MonoBehaviour\\n{\\n    public GameObject brickPrefab;\\n    public int rows = 4;\\n    public int columns = 8;\\n\\n    void Start()\\n    {\\n        float left = -(columns - 1) * 1.8f / 2f;\\n        for (int row = 0; row < rows; row++)\\n        {\\n            Color color = Color.Lerp(new Color(1f, 0.4f, 0.4f), new Color(0.3f, 0.75f, 1f), row / 6f);\\n            for (int col = 0; col < columns; col++)\\n            {\\n                Vector3 pos = new Vector3(left + col * 1.8f, 6.5f - row * 0.8f, 0f);\\n                GameObject brick = Instantiate(brickPrefab, pos, Quaternion.identity, transform);\\n                brick.GetComponent<Renderer>().material.color = color;\\n            }\\n        }\\n    }\\n}\\n"},{"name":"Brick.cs","source":"using UnityEngine;\\n\\npublic class Brick : MonoBehaviour\\n{\\n    void OnCollisionEnter(Collision collision)\\n    {\\n        if (collision.gameObject.CompareTag(\\"Ball\\"))\\n        {\\n            Destroy(gameObject);\\n        }\\n    }\\n}\\n"}],"tunables":[{"script":"Ball","field":"speed","min":4,"max":20,"step":1,"type":"float","default":9},{"script":"Paddle","field":"speed","min":6,"max":30,"step":1,"type":"float","default":14},{"script":"BrickWall","field":"rows","min":1,"max":7,"step":1,"type":"int","default":4}]}]}'),r=t.nO,a=`${t.EV.Ae}?v=${t.EV.sc.slice(0,12)}`;t.Hi;let i=e=>RegExp(`^(\\s*public\\s+(float|int)\\s+${e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}\\s*=\\s*)(-?\\d+(?:\\.\\d+)?)(f?)(\\s*;)`,"m"),l=e=>String(Number(Number(e).toFixed(2))),s=e=>String(e).replace(/\.cs$/,"");function c(e,n,o){let t=s(e.name),r=e.source;for(let e of n){if(e.script!==t)continue;let n=`${e.script}.${e.field}`;n in o&&(r=r.replace(i(e.field),(e,t,r,a,i,s)=>{var c;return`${t}${c=o[n],"int"===r?String(Math.round(c)):`${l(c)}f`}${s}`}))}return r}function p(e,n,o){return String(e??"").split("\n").map(e=>{let t=/^(\s*script\s+)(\S+)(.*)$/.exec(e);if(!t)return e;let[,r,a,i]=t,s=i.trim()?i.trim().split(/\s+/):[];for(let e of n){if(e.script!==a)continue;let n=`${e.script}.${e.field}`;if(n in o){var c;(s=s.filter(n=>!n.startsWith(`${e.field}=`))).push(`${e.field}=${(c=o[n],"int"===e.type?String(Math.round(c)):l(c))}`)}}return`${r}${a}${s.length?` ${s.join(" ")}`:""}`}).join("\n")}function d(e){return Object.fromEntries(e.tunables.map(e=>[`${e.script}.${e.field}`,e.default]))}function m(e,n){let o=Number(n);if(!Number.isFinite(o))return e.default;let t=Math.round((o-e.min)/e.step)*e.step+e.min,r=Math.min(e.max,Math.max(e.min,t));return"int"===e.type?Math.round(r):Number(r.toFixed(2))}},665533:(e,n,o)=>{o.d(n,{K3:()=>r,Lx:()=>a,gl:()=>l,rv:()=>i,wQ:()=>s});var t=o(84925);let r=`-- The world your game starts in. build() makes the parts, and your script
+-- is placed in ServerScriptService. Change anything here, then press Play.
+return {
+	script = "GameScript",
+	build = function()
+		baseplate()
+		spawnPad(Vector3.new(0, 0.5, 18))
+		part({ Name = "Lava", Position = Vector3.new(0, 0.1, 2), Size = Vector3.new(20, 1, 3), Color = Color3.fromRGB(255, 89, 34), Material = "Neon" })
+		part({ Name = "Finish", Position = Vector3.new(0, 0.5, -10), Size = Vector3.new(8, 1, 6), Color = Color3.fromRGB(245, 205, 48) })
+		return game:GetService("ServerScriptService")
+	end,
+	tests = {},
+}
+`,a=`-- Your game's script. It runs once, when the game starts.
+-- Press Play, then walk with W A S D and jump with Space.
+local Players = game:GetService("Players")
+
+-- Every player gets a Coins counter on the leaderboard
+Players.PlayerAdded:Connect(function(player)
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+
+	local coins = Instance.new("IntValue")
+	coins.Name = "Coins"
+	coins.Parent = leaderstats
+end)
+
+-- The lava is deadly: jump over it
+workspace.Lava.Touched:Connect(function(hit)
+	local humanoid = hit.Parent:FindFirstChild("Humanoid")
+	if humanoid then
+		humanoid.Health = 0
+	end
+end)
+
+-- Reaching the finish gives a coin
+local collecting = {}
+workspace.Finish.Touched:Connect(function(hit)
+	local player = Players:GetPlayerFromCharacter(hit.Parent)
+	if player and not collecting[player] then
+		collecting[player] = true
+		player.leaderstats.Coins.Value += 1
+		print(player.Name .. " reached the finish!")
+		task.wait(2)
+		collecting[player] = nil
+	end
+end)
+`,i="script.luau",l="world.luau";function s(e){let n=Array.isArray(e)?e:[],o=n.find(e=>e.path===l),a=n.find(e=>e.main&&e.path!==l)||n.find(e=>e.path===i)||n.find(e=>e.path!==l&&!(0,t.DK)(e.path)&&/\.luau?$/.test(e.path));return{world:o?.payload||r,code:(0,t.Lb)(n.map(e=>({...e,main:e===a})),{exclude:[l]})}}},683654:(e,n,o)=>{o.d(n,{I:()=>t,X:()=>r});let t=[{id:"platformer",label:"Platformer",labelKey:"godot_example_platformer",main:"player.gd",files:{"main.tscn":'[gd_scene format=3]\n\n[ext_resource type="Script" path="res://player.gd" id="1"]\n\n[sub_resource type="RectangleShape2D" id="hero_shape"]\nsize = Vector2(28, 40)\n\n[sub_resource type="RectangleShape2D" id="ground_shape"]\nsize = Vector2(640, 40)\n\n[sub_resource type="RectangleShape2D" id="ledge_shape"]\nsize = Vector2(140, 16)\n\n[node name="Main" type="Node2D"]\n\n[node name="Sky" type="ColorRect" parent="."]\noffset_right = 640.0\noffset_bottom = 360.0\nmouse_filter = 2\ncolor = Color(0.106, 0.122, 0.196, 1)\n\n[node name="Hills" type="Polygon2D" parent="."]\ncolor = Color(0.141, 0.169, 0.271, 1)\npolygon = PackedVector2Array(0, 320, 0, 250, 90, 205, 190, 245, 300, 190, 420, 240, 520, 200, 640, 235, 640, 320)\n\n[node name="Ground" type="StaticBody2D" parent="."]\nposition = Vector2(320, 340)\n\n[node name="Shape" type="CollisionShape2D" parent="Ground"]\nshape = SubResource("ground_shape")\n\n[node name="Look" type="ColorRect" parent="Ground"]\noffset_left = -320.0\noffset_top = -20.0\noffset_right = 320.0\noffset_bottom = 20.0\nmouse_filter = 2\ncolor = Color(0.165, 0.2, 0.306, 1)\n\n[node name="Grass" type="ColorRect" parent="Ground"]\noffset_left = -320.0\noffset_top = -20.0\noffset_right = 320.0\noffset_bottom = -14.0\nmouse_filter = 2\ncolor = Color(0.49, 0.95, 0.75, 1)\n\n[node name="Ledge" type="StaticBody2D" parent="."]\nposition = Vector2(470, 250)\n\n[node name="Shape" type="CollisionShape2D" parent="Ledge"]\nshape = SubResource("ledge_shape")\n\n[node name="Look" type="ColorRect" parent="Ledge"]\noffset_left = -70.0\noffset_top = -8.0\noffset_right = 70.0\noffset_bottom = 8.0\nmouse_filter = 2\ncolor = Color(0.75, 0.82, 0.95, 1)\n\n[node name="Ledge2" type="StaticBody2D" parent="."]\nposition = Vector2(250, 190)\n\n[node name="Shape" type="CollisionShape2D" parent="Ledge2"]\nshape = SubResource("ledge_shape")\n\n[node name="Look" type="ColorRect" parent="Ledge2"]\noffset_left = -70.0\noffset_top = -8.0\noffset_right = 70.0\noffset_bottom = 8.0\nmouse_filter = 2\ncolor = Color(0.75, 0.82, 0.95, 1)\n\n[node name="Player" type="CharacterBody2D" parent="."]\nposition = Vector2(100, 280)\nscript = ExtResource("1")\n\n[node name="Shape" type="CollisionShape2D" parent="Player"]\nshape = SubResource("hero_shape")\n\n[node name="Body" type="Polygon2D" parent="Player"]\ncolor = Color(0.369, 0.635, 1, 1)\npolygon = PackedVector2Array(-12, -20, 12, -20, 14, -18, 14, 20, -14, 20, -14, -18)\n\n[node name="Eye" type="ColorRect" parent="Player"]\noffset_left = 3.0\noffset_top = -12.0\noffset_right = 9.0\noffset_bottom = -6.0\nmouse_filter = 2\ncolor = Color(1, 1, 1, 1)\n\n[node name="Help" type="Label" parent="."]\noffset_left = 16.0\noffset_top = 12.0\noffset_right = 400.0\noffset_bottom = 40.0\nmouse_filter = 2\ntheme_override_colors/font_color = Color(0.75, 0.82, 0.95, 1)\ntext = "Arrows to run, Space to jump"\n',"player.gd":'extends CharacterBody2D\n\nconst SPEED = 240.0\nconst JUMP_VELOCITY = -460.0\nconst GRAVITY = 1200.0\n\n\nfunc _physics_process(delta):\n	# Fall when in the air.\n	if not is_on_floor():\n		velocity.y += GRAVITY * delta\n\n	# Jump only from the ground.\n	if Input.is_action_just_pressed("jump") and is_on_floor():\n		velocity.y = JUMP_VELOCITY\n\n	# Run left and right.\n	var direction = Input.get_axis("move_left", "move_right")\n	velocity.x = direction * SPEED\n	if direction != 0:\n		$Body.scale.x = sign(direction)\n		$Eye.position.x = 3 if direction > 0 else -9\n\n	move_and_slide()\n\n	# Fell off the world? Start again.\n	if position.y > 420:\n		position = Vector2(100, 280)\n		velocity = Vector2.ZERO\n'}},{id:"topdown",label:"Top down walker",labelKey:"godot_example_topdown",main:"player.gd",files:{"main.tscn":'[gd_scene format=3]\n\n[ext_resource type="Script" path="res://player.gd" id="1"]\n\n[sub_resource type="CircleShape2D" id="hero_shape"]\nradius = 14.0\n\n[sub_resource type="RectangleShape2D" id="wall_h"]\nsize = Vector2(640, 20)\n\n[sub_resource type="RectangleShape2D" id="wall_v"]\nsize = Vector2(20, 360)\n\n[sub_resource type="RectangleShape2D" id="block"]\nsize = Vector2(120, 40)\n\n[node name="Main" type="Node2D"]\n\n[node name="Floor" type="ColorRect" parent="."]\noffset_right = 640.0\noffset_bottom = 360.0\nmouse_filter = 2\ncolor = Color(0.106, 0.122, 0.196, 1)\n\n[node name="Walls" type="StaticBody2D" parent="."]\n\n[node name="Top" type="CollisionShape2D" parent="Walls"]\nposition = Vector2(320, 10)\nshape = SubResource("wall_h")\n\n[node name="Bottom" type="CollisionShape2D" parent="Walls"]\nposition = Vector2(320, 350)\nshape = SubResource("wall_h")\n\n[node name="Left" type="CollisionShape2D" parent="Walls"]\nposition = Vector2(10, 180)\nshape = SubResource("wall_v")\n\n[node name="Right" type="CollisionShape2D" parent="Walls"]\nposition = Vector2(630, 180)\nshape = SubResource("wall_v")\n\n[node name="Border" type="Line2D" parent="Walls"]\npoints = PackedVector2Array(10, 10, 630, 10, 630, 350, 10, 350, 10, 10)\nwidth = 20.0\ndefault_color = Color(0.165, 0.2, 0.306, 1)\n\n[node name="Block" type="StaticBody2D" parent="."]\nposition = Vector2(320, 180)\n\n[node name="Shape" type="CollisionShape2D" parent="Block"]\nshape = SubResource("block")\n\n[node name="Look" type="ColorRect" parent="Block"]\noffset_left = -60.0\noffset_top = -20.0\noffset_right = 60.0\noffset_bottom = 20.0\nmouse_filter = 2\ncolor = Color(0.75, 0.82, 0.95, 1)\n\n[node name="Player" type="CharacterBody2D" parent="."]\nposition = Vector2(120, 180)\nscript = ExtResource("1")\n\n[node name="Shape" type="CollisionShape2D" parent="Player"]\nshape = SubResource("hero_shape")\n\n[node name="Body" type="Polygon2D" parent="Player"]\ncolor = Color(1, 0.78, 0.34, 1)\npolygon = PackedVector2Array(14, 0, 10, 10, 0, 14, -10, 10, -14, 0, -10, -10, 0, -14, 10, -10)\n\n[node name="Nose" type="Polygon2D" parent="Player"]\ncolor = Color(0.106, 0.122, 0.196, 1)\npolygon = PackedVector2Array(14, 0, 4, -5, 4, 5)\n',"player.gd":'extends CharacterBody2D\n\n@export var speed = 220.0\n\n\nfunc _physics_process(_delta):\n	# Four directions at once; get_vector keeps diagonals the same speed.\n	var input = Input.get_vector("move_left", "move_right", "move_up", "move_down")\n	velocity = input * speed\n	if input != Vector2.ZERO:\n		rotation = input.angle()\n	move_and_slide()\n'}},{id:"coins",label:"Coin collector",labelKey:"godot_example_coins",main:"game.gd",files:{"game.gd":'extends Node2D\n\nconst SPEED = 240.0\nvar coins = 0\n\n\nfunc _ready():\n	# A signal: the coin tells us when a body walks into it.\n	$Coin.body_entered.connect(_on_coin_body_entered)\n\n\nfunc _physics_process(_delta):\n	var input = Input.get_vector("move_left", "move_right", "move_up", "move_down")\n	$Player.velocity = input * SPEED\n	$Player.move_and_slide()\n\n\nfunc _on_coin_body_entered(body):\n	if body.name != "Player":\n		return\n	coins += 1\n	$Score.text = "Coins: %d" % coins\n	# Move the coin somewhere new.\n	$Coin.position = Vector2(randf_range(40, 600), randf_range(60, 320))\n',"main.tscn":'[gd_scene format=3]\n\n[ext_resource type="Script" path="res://game.gd" id="1"]\n\n[sub_resource type="CircleShape2D" id="hero_shape"]\nradius = 14.0\n\n[sub_resource type="CircleShape2D" id="coin_shape"]\nradius = 10.0\n\n[node name="Main" type="Node2D"]\nscript = ExtResource("1")\n\n[node name="Floor" type="ColorRect" parent="."]\noffset_right = 640.0\noffset_bottom = 360.0\nmouse_filter = 2\ncolor = Color(0.106, 0.122, 0.196, 1)\n\n[node name="Player" type="CharacterBody2D" parent="."]\nposition = Vector2(320, 300)\n\n[node name="Shape" type="CollisionShape2D" parent="Player"]\nshape = SubResource("hero_shape")\n\n[node name="Body" type="Polygon2D" parent="Player"]\ncolor = Color(0.369, 0.635, 1, 1)\npolygon = PackedVector2Array(14, 0, 10, 10, 0, 14, -10, 10, -14, 0, -10, -10, 0, -14, 10, -10)\n\n[node name="Coin" type="Area2D" parent="."]\nposition = Vector2(120, 90)\n\n[node name="Shape" type="CollisionShape2D" parent="Coin"]\nshape = SubResource("coin_shape")\n\n[node name="Look" type="Polygon2D" parent="Coin"]\ncolor = Color(1, 0.78, 0.34, 1)\npolygon = PackedVector2Array(10, 0, 7, 7, 0, 10, -7, 7, -10, 0, -7, -7, 0, -10, 7, -7)\n\n[node name="Score" type="Label" parent="."]\noffset_left = 16.0\noffset_top = 12.0\noffset_right = 300.0\noffset_bottom = 40.0\nmouse_filter = 2\ntheme_override_colors/font_color = Color(1, 0.78, 0.34, 1)\ntheme_override_font_sizes/font_size = 22\ntext = "Coins: 0"\n'}},{id:"bounce",label:"Bouncing balls",labelKey:"godot_example_bounce",main:"balls.gd",files:{"balls.gd":'extends Node2D\n\nvar colors = [\n	Color(1, 0.78, 0.34),\n	Color(0.49, 0.95, 0.75),\n	Color(1, 0.42, 0.42),\n	Color(0.369, 0.635, 1),\n]\n\n\nfunc _ready():\n	for i in 5:\n		drop(Vector2(80 + i * 120, 40))\n\n\nfunc _unhandled_input(event):\n	if event.is_action_pressed("jump"):\n		drop(Vector2(randf_range(60, 580), 30))\n\n\n# Builds a ball in code: a RigidBody2D the physics engine moves.\nfunc drop(at):\n	var ball = RigidBody2D.new()\n	ball.position = at\n	var material = PhysicsMaterial.new()\n	material.bounce = 0.7\n	ball.physics_material_override = material\n\n	var shape = CollisionShape2D.new()\n	shape.shape = CircleShape2D.new()\n	shape.shape.radius = 16\n	ball.add_child(shape)\n\n	var look = Polygon2D.new()\n	var points = PackedVector2Array()\n	for i in 16:\n		points.append(Vector2.from_angle(i * TAU / 16) * 16)\n	look.polygon = points\n	look.color = colors.pick_random()\n	ball.add_child(look)\n\n	add_child(ball)\n',"main.tscn":'[gd_scene format=3]\n\n[ext_resource type="Script" path="res://balls.gd" id="1"]\n\n[sub_resource type="RectangleShape2D" id="floor_shape"]\nsize = Vector2(640, 40)\n\n[sub_resource type="RectangleShape2D" id="wall_shape"]\nsize = Vector2(40, 400)\n\n[sub_resource type="PhysicsMaterial" id="bouncy"]\nbounce = 0.8\n\n[node name="Main" type="Node2D"]\nscript = ExtResource("1")\n\n[node name="Back" type="ColorRect" parent="."]\noffset_right = 640.0\noffset_bottom = 360.0\nmouse_filter = 2\ncolor = Color(0.106, 0.122, 0.196, 1)\n\n[node name="Box" type="StaticBody2D" parent="."]\nphysics_material_override = SubResource("bouncy")\n\n[node name="Floor" type="CollisionShape2D" parent="Box"]\nposition = Vector2(320, 360)\nshape = SubResource("floor_shape")\n\n[node name="Left" type="CollisionShape2D" parent="Box"]\nposition = Vector2(-20, 180)\nshape = SubResource("wall_shape")\n\n[node name="Right" type="CollisionShape2D" parent="Box"]\nposition = Vector2(660, 180)\nshape = SubResource("wall_shape")\n\n[node name="Help" type="Label" parent="."]\noffset_left = 16.0\noffset_top = 12.0\noffset_right = 400.0\noffset_bottom = 40.0\nmouse_filter = 2\ntheme_override_colors/font_color = Color(0.75, 0.82, 0.95, 1)\ntext = "Space drops a ball"\n'}},{id:"particles",label:"Fireworks",labelKey:"godot_example_particles",main:"fireworks.gd",files:{"fireworks.gd":'extends Node2D\n\nvar colors = [\n	Color(1, 0.78, 0.34),\n	Color(0.49, 0.95, 0.75),\n	Color(1, 0.42, 0.42),\n	Color(0.369, 0.635, 1),\n]\n\n\nfunc _ready():\n	launch()\n\n\nfunc _unhandled_input(event):\n	if event.is_action_pressed("jump"):\n		launch()\n\n\nfunc launch():\n	var burst = $Burst\n	burst.position = Vector2(randf_range(120, 520), randf_range(80, 200))\n	burst.color = colors.pick_random()\n	burst.restart()\n',"main.tscn":'[gd_scene format=3]\n\n[ext_resource type="Script" path="res://fireworks.gd" id="1"]\n\n[node name="Main" type="Node2D"]\nscript = ExtResource("1")\n\n[node name="Night" type="ColorRect" parent="."]\noffset_right = 640.0\noffset_bottom = 360.0\nmouse_filter = 2\ncolor = Color(0.067, 0.078, 0.137, 1)\n\n[node name="Burst" type="CPUParticles2D" parent="."]\nposition = Vector2(320, 150)\nemitting = false\namount = 90\nlifetime = 1.4\none_shot = true\nexplosiveness = 0.95\ndirection = Vector2(0, -1)\nspread = 180.0\ngravity = Vector2(0, 160)\ninitial_velocity_min = 120.0\ninitial_velocity_max = 260.0\nscale_amount_min = 3.0\nscale_amount_max = 5.0\ncolor = Color(1, 0.78, 0.34, 1)\n\n[node name="Help" type="Label" parent="."]\noffset_left = 16.0\noffset_top = 12.0\noffset_right = 400.0\noffset_bottom = 40.0\nmouse_filter = 2\ntheme_override_colors/font_color = Color(0.75, 0.82, 0.95, 1)\ntext = "Space for fireworks"\n'}}],r=e=>t.find(n=>n.id===e)??t[0]},894792:(e,n,o)=>{o.d(n,{In:()=>a,d0:()=>i,g:()=>r});let t=`import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((480, 360))
+pygame.display.set_caption("Move the square")
+clock = pygame.time.Clock()
+font = pygame.font.Font(None, 28)
+
+x, y = 220, 160
+speed = 4
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT]:
+        x -= speed
+    if keys[pygame.K_RIGHT]:
+        x += speed
+    if keys[pygame.K_UP]:
+        y -= speed
+    if keys[pygame.K_DOWN]:
+        y += speed
+    x = max(0, min(x, 480 - 40))
+    y = max(0, min(y, 360 - 40))
+
+    screen.fill((24, 28, 40))
+    pygame.draw.rect(screen, (255, 196, 0), (x, y, 40, 40))
+    label = font.render("Use the arrow keys", True, (230, 230, 230))
+    screen.blit(label, (10, 10))
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+`,r=[{id:"square",labelKey:"pygame_example_square",label:"Move a square",code:t},{id:"coins",labelKey:"pygame_example_coins",label:"Collect coins",code:`import random
+import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((480, 360))
+pygame.display.set_caption("Collect the coins")
+clock = pygame.time.Clock()
+
+# Images, a sound and a font from the assets pack
+player = pygame.image.load("assets/images/player.png").convert_alpha()
+coin_image = pygame.image.load("assets/images/coin.png").convert_alpha()
+sky = pygame.image.load("assets/backgrounds/sky.png").convert()
+grass = pygame.image.load("assets/images/grass.png").convert_alpha()
+coin_sound = pygame.mixer.Sound("assets/sounds/coin.ogg")
+font = pygame.font.Font("assets/fonts/pixel.ttf", 32)
+
+
+def random_spot():
+    return (random.randint(30, 450), random.randint(40, 270))
+
+
+player_rect = player.get_rect(midbottom=(240, 324))
+coins = [coin_image.get_rect(center=random_spot()) for _ in range(5)]
+score = 0
+facing_left = False
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT]:
+        player_rect.x -= 4
+        facing_left = True
+    if keys[pygame.K_RIGHT]:
+        player_rect.x += 4
+        facing_left = False
+    if keys[pygame.K_UP]:
+        player_rect.y -= 4
+    if keys[pygame.K_DOWN]:
+        player_rect.y += 4
+    player_rect.clamp_ip(screen.get_rect())
+
+    for coin in coins:
+        if player_rect.colliderect(coin):
+            coin.center = random_spot()
+            score += 1
+            coin_sound.play()
+
+    for x in range(0, 480, 72):
+        for y in range(0, 360, 72):
+            screen.blit(sky, (x, y))
+    for x in range(0, 480, 36):
+        screen.blit(grass, (x, 324))
+    for coin in coins:
+        screen.blit(coin_image, coin)
+    screen.blit(pygame.transform.flip(player, facing_left, False), player_rect)
+    screen.blit(font.render(f"Coins: {score}", True, (40, 40, 60)), (10, 4))
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+`},{id:"ball",labelKey:"pygame_example_ball",label:"Bouncing ball",code:`import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((480, 360))
+pygame.display.set_caption("Bouncing ball")
+clock = pygame.time.Clock()
+
+ball = pygame.Rect(200, 120, 24, 24)
+vx, vy = 4, 3
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    ball.x += vx
+    ball.y += vy
+    if ball.left <= 0 or ball.right >= 480:
+        vx = -vx
+    if ball.top <= 0 or ball.bottom >= 360:
+        vy = -vy
+
+    screen.fill((16, 20, 32))
+    pygame.draw.ellipse(screen, (90, 200, 255), ball)
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+`},{id:"blocks",labelKey:"pygame_example_blocks",label:"Catch the blocks",code:`import random
+import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((480, 360))
+pygame.display.set_caption("Catch the blocks")
+clock = pygame.time.Clock()
+font = pygame.font.Font(None, 30)
+
+paddle = pygame.Rect(200, 330, 80, 14)
+blocks = []
+score = 0
+lives = 3
+SPAWN = pygame.USEREVENT + 1
+pygame.time.set_timer(SPAWN, 700)
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == SPAWN and lives > 0:
+            blocks.append(pygame.Rect(random.randint(0, 460), -20, 20, 20))
+        elif event.type == pygame.KEYDOWN and lives == 0:
+            if event.key == pygame.K_SPACE:
+                blocks, score, lives = [], 0, 3
+
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT]:
+        paddle.x -= 6
+    if keys[pygame.K_RIGHT]:
+        paddle.x += 6
+    paddle.clamp_ip(screen.get_rect())
+
+    if lives > 0:
+        for block in blocks[:]:
+            block.y += 4
+            if block.colliderect(paddle):
+                blocks.remove(block)
+                score += 1
+            elif block.top > 360:
+                blocks.remove(block)
+                lives -= 1
+
+    screen.fill((20, 24, 36))
+    for block in blocks:
+        pygame.draw.rect(screen, (255, 120, 90), block)
+    pygame.draw.rect(screen, (120, 220, 140), paddle)
+    text = font.render(f"Score: {score}   Lives: {lives}", True, (240, 240, 240))
+    screen.blit(text, (10, 10))
+    if lives == 0:
+        over = font.render("Game over. Press Space", True, (255, 220, 120))
+        screen.blit(over, over.get_rect(center=(240, 180)))
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+`},{id:"snake",labelKey:"pygame_example_snake",label:"Snake",code:`import random
+import pygame
+
+CELL = 20
+COLS, ROWS = 24, 18
+
+
+def new_food(snake):
+    while True:
+        spot = (random.randrange(COLS), random.randrange(ROWS))
+        if spot not in snake:
+            return spot
+
+
+pygame.init()
+screen = pygame.display.set_mode((COLS * CELL, ROWS * CELL))
+pygame.display.set_caption("Snake")
+clock = pygame.time.Clock()
+font = pygame.font.Font(None, 30)
+
+snake = [(5, 9), (4, 9), (3, 9)]
+direction = (1, 0)
+food = new_food(snake)
+score = 0
+alive = True
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.KEYDOWN:
+            turns = {
+                pygame.K_LEFT: (-1, 0),
+                pygame.K_RIGHT: (1, 0),
+                pygame.K_UP: (0, -1),
+                pygame.K_DOWN: (0, 1),
+            }
+            if event.key in turns and alive:
+                new = turns[event.key]
+                if new != (-direction[0], -direction[1]):
+                    direction = new
+            elif event.key == pygame.K_SPACE and not alive:
+                snake = [(5, 9), (4, 9), (3, 9)]
+                direction = (1, 0)
+                food = new_food(snake)
+                score, alive = 0, True
+
+    if alive:
+        hx, hy = snake[0]
+        head = (hx + direction[0], hy + direction[1])
+        out = not (0 <= head[0] < COLS and 0 <= head[1] < ROWS)
+        if out or head in snake:
+            alive = False
+        else:
+            snake.insert(0, head)
+            if head == food:
+                score += 1
+                food = new_food(snake)
+            else:
+                snake.pop()
+
+    screen.fill((18, 22, 30))
+    fx, fy = food
+    pygame.draw.rect(screen, (235, 80, 80), (fx * CELL, fy * CELL, CELL, CELL))
+    for i, (sx, sy) in enumerate(snake):
+        color = (180, 255, 160) if i == 0 else (120, 220, 120)
+        pygame.draw.rect(screen, color, (sx * CELL + 1, sy * CELL + 1, CELL - 2, CELL - 2))
+    screen.blit(font.render(f"Score: {score}", True, (240, 240, 240)), (8, 6))
+    if not alive:
+        over = font.render("Game over. Press Space", True, (255, 220, 120))
+        screen.blit(over, over.get_rect(center=screen.get_rect().center))
+    pygame.display.flip()
+    clock.tick(10)
+
+pygame.quit()
+`},{id:"pong",labelKey:"pygame_example_pong",label:"Pong",code:`import pygame
+
+pygame.init()
+W, H = 640, 400
+screen = pygame.display.set_mode((W, H))
+pygame.display.set_caption("Pong")
+clock = pygame.time.Clock()
+font = pygame.font.Font(None, 48)
+
+left = pygame.Rect(20, H // 2 - 40, 12, 80)
+right = pygame.Rect(W - 32, H // 2 - 40, 12, 80)
+ball = pygame.Rect(W // 2 - 8, H // 2 - 8, 16, 16)
+vx, vy = 5, 3
+score = [0, 0]
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_w]:
+        left.y -= 6
+    if keys[pygame.K_s]:
+        left.y += 6
+    if keys[pygame.K_UP]:
+        right.y -= 6
+    if keys[pygame.K_DOWN]:
+        right.y += 6
+    left.clamp_ip(screen.get_rect())
+    right.clamp_ip(screen.get_rect())
+
+    ball.x += vx
+    ball.y += vy
+    if ball.top <= 0 or ball.bottom >= H:
+        vy = -vy
+    if ball.colliderect(left) and vx < 0:
+        vx = -vx
+    if ball.colliderect(right) and vx > 0:
+        vx = -vx
+    if ball.right < 0 or ball.left > W:
+        score[0 if ball.left > W else 1] += 1
+        ball.center = (W // 2, H // 2)
+        vx = -vx
+
+    screen.fill((12, 14, 22))
+    pygame.draw.aaline(screen, (60, 64, 80), (W // 2, 0), (W // 2, H))
+    pygame.draw.rect(screen, (240, 240, 240), left)
+    pygame.draw.rect(screen, (240, 240, 240), right)
+    pygame.draw.ellipse(screen, (255, 196, 0), ball)
+    text = font.render(f"{score[0]}   {score[1]}", True, (240, 240, 240))
+    screen.blit(text, text.get_rect(midtop=(W // 2, 12)))
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+`},{id:"paint",labelKey:"pygame_example_paint",label:"Paint",code:`import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((480, 360))
+pygame.display.set_caption("Paint")
+clock = pygame.time.Clock()
+font = pygame.font.Font(None, 24)
+
+canvas = pygame.Surface((480, 360))
+canvas.fill((250, 250, 250))
+colors = [(30, 30, 30), (230, 70, 70), (60, 160, 90), (60, 110, 230)]
+color = 0
+drawing = False
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            drawing = True
+        elif event.type == pygame.MOUSEBUTTONUP:
+            drawing = False
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            color = (color + 1) % len(colors)
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_c:
+            canvas.fill((250, 250, 250))
+
+    if drawing:
+        pygame.draw.circle(canvas, colors[color], pygame.mouse.get_pos(), 6)
+
+    screen.blit(canvas, (0, 0))
+    help_text = "Drag to draw, Space: color, C: clear"
+    screen.blit(font.render(help_text, True, colors[color]), (10, 10))
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
+`}],a=t,i=e=>r.find(n=>n.id===e)??r[0]}}]);

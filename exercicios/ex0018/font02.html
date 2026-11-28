@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Usando Fontes externas </title>
+    <style>
+        @font-face {
+            font-family: 'love';
+            src: url('fonts/Super\ Waffles.ttf') format( truetype);
+            font-weight: normal;
+            font-style: normal;
+        }
+        /* alguns tios de tipos de format() 
+
+        - opentype ()
+        - truetype ()
+        -embedded - opentype
+        - truetype-aat ( aple advendced typography)
+        
+        
+        */
+       
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        h1{
+            font-family:  'love' ,'Times New Roman', Times, serif;
+        }
+    </style>
+</head>
+<body>
+    <h1> Olá Mundo ! </h1>
+    <p> Lorem ipsum, dolor sit amet consectetur adipisicing elit. Numquam cum porro quos in placeat asperiores quaerat! Earum, impedit accusantium commodi placeat molestiae consequatur vitae rerum, molestias maiores minus, ea nihil.</p>
+</body>
+</html>
